@@ -6,61 +6,61 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>ORIGINAL SHOP</title>
+<title>Original Shop</title>
 
 <style>
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 
-body{background:#f5f5f5;color:#111;font-family:Arial,sans-serif}
+body{margin:0;font-family:Arial,sans-serif;color:#222;background:#fff}
 
-header{background:#080808;color:white;padding:25px 18px;text-align:center}
+header{padding:18px 5%;border-bottom:1px solid #eee}
 
-.logo{font-size:30px;font-weight:900;letter-spacing:4px}
+.logo{font-size:25px;font-weight:bold}
 
-header p{font-size:11px;letter-spacing:3px;margin-top:8px;color:#bbb}
+.logo span{color:#888}
 
-nav{display:flex;justify-content:center;gap:22px;padding:17px;background:#171717}
+.search{margin-top:15px;width:100%;padding:14px;border:0;background:#f3f3f3;border-radius:10px}
 
-nav a{color:white;text-decoration:none;font-size:13px}
+nav{display:flex;gap:20px;padding:15px 5%;overflow:auto;white-space:nowrap;border-bottom:1px solid #eee}
 
-.hero{background:#111;color:white;text-align:center;padding:75px 15px}
+.hero{margin:20px 5%;padding:30px 20px;background:#f1f1f1;border-radius:16px}
 
-.hero h1{font-size:38px;letter-spacing:3px}
+.hero h1{font-size:32px;margin:12px 0}
 
-.hero p{margin:15px 0;color:#ccc}
+.hero p{color:#666}
 
-.hero button,.buy{background:#111;color:white;border:0;padding:13px 22px;cursor:pointer}
+main{padding:10px 5%}
 
-.hero button{background:white;color:black}
+h2{font-size:21px;margin-top:28px}
 
-section{padding:35px 16px}
+.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 
-h2{text-align:center;margin-bottom:25px;letter-spacing:2px}
+.category{background:#f4f4f4;padding:18px 5px;text-align:center;border-radius:12px;font-weight:bold}
 
-.filters{text-align:center;margin-bottom:25px}
+.category div{font-size:27px;margin-bottom:8px}
 
-.filters button{padding:9px 13px;margin:4px;border:1px solid #111;background:white}
+.product{border:1px solid #eee;border-radius:12px;overflow:hidden;position:relative}
 
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.photo{height:140px;background:#f3f3f3;display:grid;place-items:center;font-size:55px}
 
-.product{background:white;padding-bottom:15px}
+.info{padding:12px}
 
-.product img{width:100%;height:190px;object-fit:cover;background:#ddd}
+.info h3{font-size:15px}
 
-.product h3{font-size:14px;margin:12px 10px 6px}
+.price{font-weight:bold}
 
-.product p{margin:0 10px 12px;font-weight:bold}
+button{cursor:pointer}
 
-.buy{margin-left:10px;font-size:12px}
+.add{width:100%;padding:11px;background:#222;color:white;border:0;border-radius:8px;margin-top:10px}
 
-#cart{text-align:center;background:#e8e8e8;padding:25px}
+.heart{position:absolute;right:8px;top:8px;background:white;border:0;border-radius:50%;padding:7px;font-size:18px}
 
-footer{background:#080808;color:white;text-align:center;padding:25px;font-size:13px}
+footer{text-align:center;padding:25px;background:#f3f3f3;margin-top:30px;color:#666}
 
-@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:700px){main{max-width:1100px;margin:auto}.categories{grid-template-columns:repeat(6,1fr)}.products{grid-template-columns:repeat(4,1fr)}}
 
 </style>
 
@@ -70,125 +70,93 @@ footer{background:#080808;color:white;text-align:center;padding:25px;font-size:1
 
 <header>
 
-<div class="logo">ORIGINAL SHOP</div>
+<div class="logo">ORIGINAL <span>SHOP</span></div>
 
-<p>MEN'S FASHION • PREMIUM STYLE</p>
+<input class="search" id="search" placeholder="Mahsulot qidirish...">
 
 </header>
 
 <nav>
 
-<a href="#home">BOSH SAHIFA</a>
-
-<a href="#shop">KATALOG</a>
-
-<a href="#cart">SAVATCHA</a>
+<span>Bosh sahifa</span><span>Yangi kelganlar</span><span>Erkaklar kiyimi</span><span>Aloqa</span>
 
 </nav>
 
-<div class="hero" id="home">
+<section class="hero">
 
-<h1>YOUR STYLE.<br>YOUR ORIGINAL.</h1>
+<small>ORIGINAL SHOP</small>
 
-<p>Erkaklar uchun zamonaviy kiyimlar</p>
+<h1>Uslubingni o‘zing tanla.</h1>
 
-<button onclick="document.getElementById('shop').scrollIntoView()">XARID QILISH</button>
-
-</div>
-
-<section id="shop">
-
-<h2>YANGI KOLLEKSIYA</h2>
-
-<div class="filters">
-
-<button onclick="filter('all')">Barchasi</button>
-
-<button onclick="filter('Kiyim')">Kiyim</button>
-
-<button onclick="filter('Oyoq kiyim')">Oyoq kiyim</button>
-
-</div>
-
-<div class="products" id="products"></div>
+<p>Erkaklar uchun zamonaviy kiyimlar va poyabzallar.</p>
 
 </section>
 
-<div id="cart">
+<main>
 
-<h2>SAVATCHA</h2>
+<h2>Kategoriyalar</h2>
 
-<p id="count">Mahsulotlar: 0</p>
+<div class="categories">
 
-<p id="total">Jami: 0 so'm</p>
+<div class="category"><div>👔</div>Klassik</div>
+
+<div class="category"><div>🧥</div>Oversize</div>
+
+<div class="category"><div>👟</div>Krasovka</div>
+
+<div class="category"><div>👞</div>Lofer</div>
+
+<div class="category"><div>👖</div>Shimlar</div>
+
+<div class="category"><div>👕</div>Futbolka</div>
 
 </div>
 
-<footer>
+<h2>Ommabop mahsulotlar</h2>
 
-<h3>ORIGINAL SHOP</h3>
+<div class="products" id="products">
 
-<p>Premium men's fashion</p>
+<article class="product"><button class="heart" onclick="fav(this)">♡</button><div class="photo">👔</div><div class="info"><h3>Klassik ko‘ylak</h3><p class="price">189 000 so‘m</p><button class="add" onclick="add()">Savatga qo‘shish</button></div></article>
 
-<p>© 2026 ORIGINAL SHOP</p>
+<article class="product"><button class="heart" onclick="fav(this)">♡</button><div class="photo">🧥</div><div class="info"><h3>Oversize huddi</h3><p class="price">249 000 so‘m</p><button class="add" onclick="add()">Savatga qo‘shish</button></div></article>
 
-</footer>
+<article class="product"><button class="heart" onclick="fav(this)">♡</button><div class="photo">👟</div><div class="info"><h3>Sport krasovka</h3><p class="price">399 000 so‘m</p><button class="add" onclick="add()">Savatga qo‘shish</button></div></article>
+
+<article class="product"><button class="heart" onclick="fav(this)">♡</button><div class="photo">👖</div><div class="info"><h3>Keng bichimli shim</h3><p class="price">219 000 so‘m</p><button class="add" onclick="add()">Savatga qo‘shish</button></div></article>
+
+<article class="product"><button class="heart" onclick="fav(this)">♡</button><div class="photo">👞</div><div class="info"><h3>Klassik lofer</h3><p class="price">359 000 so‘m</p><button class="add" onclick="add()">Savatga qo‘shish</button></div></article>
+
+<article class="product"><button class="heart" onclick="fav(this)">♡</button><div class="photo">👕</div><div class="info"><h3>Basic futbolka</h3><p class="price">99 000 so‘m</p><button class="add" onclick="add()">Savatga qo‘shish</button></div></article>
+
+<article class="product"><button class="heart" onclick="fav(this)">♡</button><div class="photo">🧥</div><div class="info"><h3>Sport kostyum</h3><p class="price">429 000 so‘m</p><button class="add" onclick="add()">Savatga qo‘shish</button></div></article>
+
+<article class="product"><button class="heart" onclick="fav(this)">♡</button><div class="photo">🧶</div><div class="info"><h3>Yengil sviter</h3><p class="price">199 000 so‘m</p><button class="add" onclick="add()">Savatga qo‘shish</button></div></article>
+
+</div>
+
+</main>
+
+<footer>ORIGINAL SHOP<br>Erkaklar kiyimlari do‘koni</footer>
 
 <script>
 
-const items=[
+let count=0;
 
-{name:"Classic ko'ylak",price:250000,cat:"Kiyim",img:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=500"},
+function add(){count++;alert("Savatga qo‘shildi! Jami: "+count)}
 
-{name:"Oversize futbolka",price:150000,cat:"Kiyim",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
+function fav(b){b.textContent=b.textContent==="♡"?"♥":"♡"}
 
-{name:"Classic shim",price:280000,cat:"Kiyim",img:"https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500"},
+document.getElementById("search").addEventListener("input",function(){
 
-{name:"Oq krossovka",price:350000,cat:"Oyoq kiyim",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+let q=this.value.toLowerCase();
 
-{name:"Lofer",price:320000,cat:"Oyoq kiyim",img:"https://images.unsplash.com/photo-1531310197839-ccf54634509e?w=500"},
+document.querySelectorAll(".product").forEach(p=>{
 
-{name:"Sport kiyim",price:300000,cat:"Kiyim",img:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=500"}
+p.style.display=p.innerText.toLowerCase().includes(q)?"":"none";
 
-];
+});
 
-let cart=[];
-
-function show(list){
-
-document.getElementById("products").innerHTML=list.map((p)=>`
-
-<div class="product">
-
-<img src="${p.img}" alt="${p.name}">
-
-<h3>${p.name}</h3>
-
-<p>${p.price.toLocaleString('uz-UZ')} so'm</p>
-
-<button class="buy" onclick="add('${p.name}')">SAVATCHAGA QO'SHISH</button>
-
-</div>`).join("");
-
-}
-
-function filter(cat){
-
-show(cat==="all"?items:items.filter(p=>p.cat===cat));
-
-}
-
-function add(name){
-
-cart.push(items.find(p=>p.name===name));
-
-document.getElementById("count").innerText="Mahsulotlar: "+cart.length;
-
-document.getElementById("total").innerText="Jami: "+cart.reduce((s,p)=>s+p.price,0).toLocaleString('uz-UZ')+" so'm";
-
-}
-
-show(items);
+});
 
 </script>
 
